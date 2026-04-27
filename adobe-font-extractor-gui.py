@@ -24,7 +24,7 @@ class FontExtractorGUI:
         
         # Variables
         self.search_var = tk.StringVar()
-        self.search_var.trace('w', self.on_search_change)
+        self.search_var.trace_add('write', self.on_search_change)
         self.fonts: List[FontData] = []
         self.font_checkboxes: Dict[str, tuple] = {}
         self.selected_ids: set = set()
@@ -145,22 +145,20 @@ class FontExtractorGUI:
         font_id_str = str(font_id)
         
         # Lista de subdirectorios a revisar (excluyendo 'c')
-        subdirs = ['e', 'r', 't', 'u', 'w', 'x']
+        subdirs = ['.e', '.r', '.t', '.u', '.w', '.x']
         
         for subdir in subdirs:
             subdir_path = os.path.join(adobe_root, subdir)
             if not os.path.exists(subdir_path):
                 continue
-                
-            # Buscar el archivo por su número ID
-            file_path = os.path.join(subdir_path, font_id_str)
-            if os.path.exists(file_path):
-                return file_path
-                
-            # También buscar en una subcarpeta con el mismo número
-            nested_path = os.path.join(subdir_path, font_id_str, font_id_str)
-            if os.path.exists(nested_path):
-                return nested_path
+
+            for name in (f'.{font_id_str}', font_id_str):
+                file_path = os.path.join(subdir_path, name)
+                if os.path.exists(file_path):
+                    return file_path
+                nested_path = os.path.join(subdir_path, name, name)
+                if os.path.exists(nested_path):
+                    return nested_path
         
         return None
 
@@ -287,7 +285,7 @@ class FontExtractorGUI:
         for font in self.fonts:
             if filter_text.lower() in font.name.lower():
                 var = tk.BooleanVar(value=font.id in self.selected_ids)
-                var.trace('w', lambda *_, fid=font.id, v=var: self._on_checkbox(fid, v))
+                var.trace_add('write', lambda *_, fid=font.id, v=var: self._on_checkbox(fid, v))
                 cb = ttk.Checkbutton(
                     self.scrollable_frame,
                     text=f"{font.name} - {font.weight}",
