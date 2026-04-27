@@ -17,25 +17,35 @@ A Python-based GUI tool to extract and save Adobe Creative Cloud fonts that are 
 ## Requirements
 
 - Python 3.6 or higher
-- tkinter (usually comes with Python)
+- tkinter
 - An active Adobe Creative Cloud subscription with fonts synced to your computer
 
 ## Installation
 
 1. Clone this repository or download the Python script:
 ```bash
-git clone https://github.com/yourusername/adobe-font-extractor.git
+git clone https://github.com/hjelmua/AdobeFontExtractor.git
 ```
 
-2. Make sure you have Python installed on your system.
+2. Install tkinter if needed:
 
-3. The script uses only standard library modules, so no additional installations are required.
+   **macOS (Homebrew):** tkinter is not bundled with Homebrew's Python and must be installed separately. Match the version to your Python installation:
+   ```bash
+   brew install python-tk@3.13   # replace 3.13 with your python3 --version
+   ```
+
+   **Windows / official python.org installer:** tkinter is included by default — no extra steps needed.
+
+3. Run the script:
+```bash
+python3 adobe-font-extractor-gui.py
+```
 
 ## Usage
 
 1. Run the script:
 ```bash
-python adobe-font-extractor.py
+python3 adobe-font-extractor-gui.py
 ```
 
 2. The application will open and automatically scan your Adobe fonts directory:
